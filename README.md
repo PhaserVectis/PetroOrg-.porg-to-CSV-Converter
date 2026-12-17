@@ -8,7 +8,7 @@ Includes both a **command-line script** (`porg_to_csv.py`) for batch scripting a
 
 ## Why This Tool Exists
 
-1. **Legacy file access:** `.porg` files are serialized with Python 2 `pickle` (protocol 2) and reference proprietary classes (`yec.nhmfl.icr.PetroImage.Output.PorgtoPickle.Wrap_Pickle` and `Core_Valores`). Opening them in modern Python 3 environments can fail with `ModuleNotFoundError` and `UnicodeDecodeError`.
+1. **Legacy file access:** If you do not have PetroOrg installed
 2. **Transparent auditing of calibration & reporting artifacts:** When inspecting `.porg` datasets directly, two important behaviors are preserved *as stored* rather than silently altered:
    * **Inverted `Mass_Error_ppm` sign convention:** PetroOrg stores the calibration residual as `(Theoretical_mz - Measured_mz) / Theoretical_mz * 1e6` rather than the IUPAC reporting convention `(Measured_mz - Theoretical_mz) / Theoretical_mz * 1e6`. This tool exports the exact raw value stored inside `Core_Valores` (`arg[13]`) untouched so you can audit and verify the original data directly.
    * **Upstream `m/z` quantization:** Peak `Measured_mz` values are exported at the exact double-precision value serialized in the `.porg` stream. If an upstream peak list was truncated (e.g., to 5 decimal places / `0.01 mDa`), the resulting `10 / (m/z) ppm` quantization ("striping") remains visible rather than being masked.
